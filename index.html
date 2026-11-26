@@ -39,7 +39,7 @@
   --ink:#2e2747;          /* texto principal */
   --muted:#675f7c;        /* texto secundário */
   --title:#3e3170;        /* títulos */
-  --gold:#a57a1f;         /* dourado legível */
+  --gold:#8b671a;         /* dourado legível */
   --sun:#e8c46c;          /* botão */
   --line:#e2dbea;
   --f-display:"Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
@@ -156,6 +156,13 @@ footer p{max-width:62ch;margin-inline:auto}
 .presente [hidden]{display:none}
 .presente .ok{max-width:52ch;margin:22px auto 0}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+
+/* v2 · Padrão de Páginas: rodapé legal */
+.legal{margin:12px 0 0;font-size:13px;line-height:1.6;text-align:inherit}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 2px}
+
+/* v2 · bloco do 1.º ecrã */
+.hero .when.hoje{margin-bottom:26px}.when .hoje-preco{font-weight:600;color:#f6dc9c}.when.hoje .btn{justify-self:center;margin-top:10px}
+[data-hoje] [hidden]{display:none!important}.when.hoje .btn{white-space:nowrap;padding:16px 26px;font-size:.98rem}
 </style>
 
 </head>
@@ -167,11 +174,13 @@ footer p{max-width:62ch;margin-inline:auto}
     <h1>Bálsamo Divino</h1>
     <span class="kicker">Sessão de Cura Divina em Grupo</span>
     <span class="sub">Vem buscar a tua cura, seja ela qual for.</span>
-    <p class="lead">Traz a tua intenção. Num Campo de Unidade, a Presença Divina trabalha em cada pessoa, em tudo o que ela puder receber, dentro das suas possibilidades e da sua evolução.</p>
-    <div class="when">
+    <div class="when hoje" data-hoje>
       <b>Sábado, 10 de outubro</b>
       <small>20h Lisboa · 16h Brasília · 3 horas</small>
+      <small class="hoje-preco" data-hoje-preco></small>
+      <a class="btn" href="#inscricao" data-hoje-btn hidden>Garantir o meu lugar</a>
     </div>
+    <p class="lead">Traz a tua intenção. Num Campo de Unidade, a Presença Divina trabalha em cada pessoa, em tudo o que ela puder receber, dentro das suas possibilidades e da sua evolução.</p>
   </div>
   <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,45 L1440,90 L0,90 Z" fill="#d8b3c9" opacity=".55"/>
@@ -179,6 +188,7 @@ footer p{max-width:62ch;margin-inline:auto}
   </svg>
 </header>
 
+<main>
 <div class="buy">
   <div class="wrap">
     <div class="price" data-price data-jump>
@@ -193,7 +203,6 @@ footer p{max-width:62ch;margin-inline:auto}
   </div>
 </div>
 
-<main>
 <section>
   <div class="wrap">
     <h2>Cada pessoa chega com a sua história.</h2>
@@ -341,6 +350,7 @@ footer p{max-width:62ch;margin-inline:auto}
   <div class="wrap">
     <p>João Carlos Paliteiro – Canal da Luz Divina · @joao_carlos_paliteiro</p>
     <p>Trabalho espiritual de natureza complementar. Não substitui diagnóstico nem tratamento médico ou psicológico, nem garante resultados específicos.</p>
+    <p class="legal"><a href="https://joaopaliteiro.com/portugu%C3%AAs/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://joaopaliteiro.com/portugu%C3%AAs/termos-e-condi%C3%A7oes" target="_blank" rel="noopener">Termos e Condições</a></p>
   </div>
 </footer>
 
@@ -380,6 +390,10 @@ function tick(){
     if (mb){ mb.href = wa("Olá João! Quero inscrever-me no Bálsamo Divino (10 de outubro) e pagar " + tier.preco + " por MB WAY. Podes enviar-me os dados?"); mb.target="_blank"; mb.rel="noopener"; }
     if (tr){ tr.href = wa("Olá João! Quero inscrever-me no Bálsamo Divino (10 de outubro) e pagar " + tier.preco + " por transferência bancária. Podes enviar-me os dados?"); tr.target="_blank"; tr.rel="noopener"; }
   });
+  /* v2 · bloco do 1.º ecrã */
+  const hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
+  hp.textContent = closed ? "As inscrições para esta sessão estão encerradas." : "Hoje: " + tier.preco + " · " + tier.nome;
+  hb.hidden = closed;
   document.querySelector("[data-stack-price]").textContent = tier.preco;
   const duo = document.querySelector("[data-duo]");
   duo.href = wa("Olá João! Quero inscrever-me no Bálsamo Divino (10 de outubro) e trazer quem amo (paga metade)."); duo.target="_blank"; duo.rel="noopener";
