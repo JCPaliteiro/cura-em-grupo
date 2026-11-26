@@ -190,7 +190,7 @@ footer p{max-width:62ch;margin-inline:auto}
     <div class="when hoje" data-hoje>
       <b>Sábado, 10 de outubro</b>
       <small>20h Lisboa · 16h Brasília · 3 horas</small>
-      <small class="hoje-preco fechado" data-hoje-preco>O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada primeiro a quem estiver na lista de espera.</small>
+      <small class="hoje-preco fechado" data-hoje-preco>O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada a quem estiver na lista de espera.</small>
       <a class="btn" href="#lista-de-espera" data-hoje-btn>Entrar na lista de espera</a>
     </div>
     <p class="lead">Traz a tua intenção. Num Campo de Unidade, a Presença Divina trabalha em cada pessoa, em tudo o que ela puder receber, dentro das suas possibilidades e da sua evolução.</p>
@@ -336,7 +336,7 @@ footer p{max-width:62ch;margin-inline:auto}
     </div>
 
     <div class="lista" id="lista-de-espera" hidden>
-      <p class="lista-txt">O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada primeiro a quem estiver na lista de espera.</p>
+      <p class="lista-txt">O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada a quem estiver na lista de espera.</p>
       <form class="mlf-espera" action="https://assets.mailerlite.com/jsonp/909226/forms/205210420286326292/subscribe" method="post" target="ml-sink-espera">
         <label for="le-nome">O teu nome</label>
         <input id="le-nome" name="fields[name]" type="text" autocomplete="given-name" required>
@@ -348,7 +348,7 @@ footer p{max-width:62ch;margin-inline:auto}
         <p class="lista-priv">Uso o teu email só para te avisar quando houver uma nova sessão do Bálsamo Divino. Podes sair quando quiseres. <a href="https://www.joaopaliteiro.com/portugu%C3%AAs/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></p>
       </form>
       <p class="lista-err" hidden>Não consegui enviar. Verifica o email e tenta outra vez, por favor.</p>
-      <p class="lista-ok" role="status" hidden><b>Já está! ✨</b> Ficaste na lista de espera. Enviei-te um email para confirmares: se não o vires em 5 minutos, procura no Spam ou em Promoções.</p>
+      <p class="lista-ok" role="status" hidden><b>Já está! ✨</b> Ficaste na lista de espera. Enviei-te um email: se não o vires em 5 minutos, procura no Spam ou em Promoções.</p>
     </div>
     <iframe name="ml-sink-espera" title="envio" hidden></iframe>
     <p class="sign">Com Amor, João Carlos</p>
@@ -422,7 +422,7 @@ function tick(){
   });
   /* v2 · bloco do 1.º ecrã */
   const hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
-  hp.textContent = closed ? "O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada primeiro a quem estiver na lista de espera." : "Hoje: " + tier.preco + " · " + tier.nome;
+  hp.textContent = closed ? "O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada a quem estiver na lista de espera." : "Hoje: " + tier.preco + " · " + tier.nome;
   hp.classList.toggle("fechado", closed);
   if (closed) { hb.textContent = "Entrar na lista de espera"; hb.href = "#lista-de-espera"; } else { hb.textContent = "Garantir o meu lugar"; hb.href = "#inscricao"; }
   hb.hidden = false;
