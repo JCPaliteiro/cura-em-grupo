@@ -190,8 +190,8 @@ footer p{max-width:62ch;margin-inline:auto}
     <div class="when hoje" data-hoje>
       <b>Sábado, 10 de outubro</b>
       <small>20h Lisboa · 16h Brasília · 3 horas</small>
-      <small class="hoje-preco" data-hoje-preco></small>
-      <a class="btn" href="#inscricao" data-hoje-btn hidden>Garantir o meu lugar</a>
+      <small class="hoje-preco fechado" data-hoje-preco>O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada primeiro a quem estiver na lista de espera.</small>
+      <a class="btn" href="#lista-de-espera" data-hoje-btn>Entrar na lista de espera</a>
     </div>
     <p class="lead">Traz a tua intenção. Num Campo de Unidade, a Presença Divina trabalha em cada pessoa, em tudo o que ela puder receber, dentro das suas possibilidades e da sua evolução.</p>
   </div>
@@ -424,7 +424,7 @@ function tick(){
   const hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
   hp.textContent = closed ? "O Bálsamo Divino de 10 de outubro já aconteceu. A próxima sessão será anunciada primeiro a quem estiver na lista de espera." : "Hoje: " + tier.preco + " · " + tier.nome;
   hp.classList.toggle("fechado", closed);
-  if (closed) { hb.textContent = "Entrar na lista de espera"; hb.href = "#lista-de-espera"; }
+  if (closed) { hb.textContent = "Entrar na lista de espera"; hb.href = "#lista-de-espera"; } else { hb.textContent = "Garantir o meu lugar"; hb.href = "#inscricao"; }
   hb.hidden = false;
   document.querySelector("#lista-de-espera").hidden = !closed;
   document.querySelector("[data-stack-price]").textContent = tier.preco;
